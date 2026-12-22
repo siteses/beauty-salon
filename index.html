@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Салон красоты — профессиональный уход, услуги красоты и онлайн-запись.">
+<title>ÉLÉGANCE — Салон красоты</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #faf8f5;
+  --white: #fff;
+  --dark: #292521;
+  --muted: #827a72;
+  --accent: #aa8878;
+  --light: #eee7e0;
+  --serif: 'Playfair Display', serif;
+  --sans: 'DM Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--dark);
+  font-family: var(--sans);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; cursor: pointer; }
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+header {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  background: rgba(250,248,245,.96);
+  border-bottom: 1px solid #eae4de;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-family: var(--serif);
+  font-size: 27px;
+  letter-spacing: 3px;
+}
+
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--dark);
+  color: white;
+  padding: 14px 25px;
+  border: 1px solid var(--dark);
+  transition: .25s;
+  font-size: 13px;
+  letter-spacing: .4px;
+}
+
+.btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--dark);
+  border-color: #b7aaa0;
+}
+
+.btn-outline:hover { color: white; }
+
+.hero {
+  padding: 75px 0 85px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(42px, 5vw, 68px);
+  margin-bottom: 23px;
+}
+
+.hero-text {
+  color: var(--muted);
+  max-width: 430px;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-image {
+  position: relative;
+  height: 510px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-label {
+  position: absolute;
+  bottom: 20px;
+  left: -25px;
+  background: white;
+  padding: 17px 23px;
+  font-family: var(--serif);
+  font-size: 17px;
+}
+
+section { padding: 85px 0; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: clamp(32px, 4vw, 45px);
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.services {
+  background: #f0ebe5;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  background: white;
+  padding: 28px;
+  border: 1px solid #eee8e2;
+  transition: .25s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #4c392010;
+}
+
+.service-number {
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 18px;
+}
+
+.service-card h3 {
+  font-size: 24px;
+  margin: 14px 0;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 60px;
+}
+
+.service-bottom {
+  border-top: 1px solid var(--light);
+  margin-top: 22px;
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.price {
+  font-family: var(--serif);
+  font-size: 21px;
+}
+
+.service-bottom a {
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.about-image {
+  height: 450px;
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-content h2 {
+  font-size: 43px;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 25px;
+}
+
+.feature {
+  border-left: 2px solid var(--accent);
+  padding-left: 13px;
+  font-size: 13px;
+}
+
+.gallery {
+  background: #f0ebe5;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.gallery-item {
+  height: 310px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #ddd;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.gallery-item:hover img { transform: scale(1.06); }
+
+.gallery-note {
+  text-align: center;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.review {
+  background: white;
+  padding: 28px;
+  border: 1px solid var(--light);
+}
+
+.stars {
+  color: var(--accent);
+  letter-spacing: 4px;
+}
+
+.review p {
+  margin: 15px 0;
+  font-family: var(--serif);
+  font-size: 18px;
+}
+
+.review span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.booking {
+  background: #e9e1d9;
+  text-align: center;
+}
+
+.booking h2 {
+  font-size: 45px;
+  margin-bottom: 15px;
+}
+
+.booking p {
+  color: #756c64;
+  margin-bottom: 28px;
+}
+
+.booking-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 45px;
+  align-items: start;
+}
+
+.contacts h2 {
+  font-size: 43px;
+  margin-bottom: 28px;
+}
+
+.contact-item {
+  margin-bottom: 22px;
+}
+
+.contact-item small {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.contact-item a, .contact-item strong {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.map {
+  width: 100%;
+  height: 390px;
+  border: 0;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.socials a {
+  color: var(--accent);
+  font-size: 13px;
+  border-bottom: 1px solid var(--accent);
+}
+
+footer {
+  padding: 27px 0;
+  background: var(--dark);
+  color: #eee6df;
+  text-align: center;
+  font-size: 12px;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000d;
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox.active { display: flex; }
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 35px;
+}
+
+@media (max-width: 850px) {
+  .nav-links { display: none; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 45px;
+  }
+
+  .hero-image { height: 400px; }
+
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .about-grid { gap: 30px; }
+
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .contacts-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  header { height: 68px; }
+
+  .logo { font-size: 22px; }
+
+  header .btn {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  section { padding: 60px 0; }
+
+  .hero { gap: 30px; }
+
+  .hero-image { height: 330px; }
+
+  .hero-label { left: -5px; }
+
+  .service-grid,
+  .gallery-grid,
+  .reviews,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-item { height: 340px; }
+
+  .about-image { height: 350px; }
+
+  .booking h2 { font-size: 35px; }
+
+  .contacts h2 { font-size: 35px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">ÉLÉ<span>GANCE</span></a>
+
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#about">О салоне</a>
+      <a href="#gallery">Работы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <a href="#booking" class="btn">Записаться</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+<section class="container hero">
+  <div>
+    <div class="eyebrow">Beauty studio · Ваше пространство красоты</div>
+    <h1>Красота в деталях</h1>
+    <p class="hero-text">
+      Место, где забота о себе становится удовольствием.
+      Профессиональные процедуры, внимание к деталям
+      и атмосфера, в которую хочется возвращаться.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#booking" class="btn">Выбрать процедуру</a>
+      <a href="#services" class="btn btn-outline">Наши услуги</a>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900" alt="Интерьер салона красоты">
+    <div class="hero-label">Время для себя</div>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Наши предложения</div>
+      <h2>Услуги и цены</h2>
+      <p>Подберите процедуру, которая подходит именно вам</p>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="service-card">
+        <span class="service-number">01</span>
+        <h3>Маникюр</h3>
+        <p>Уход за ногтями, обработка и покрытие гель-лаком.</p>
+        <div class="service-bottom">
+          <span class="price">от 1 800 ₽</span>
+          <a href="#booking">Записаться →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">02</span>
+        <h3>Педикюр</h3>
+        <p>Комплексный уход за стопами и ногтями.</p>
+        <div class="service-bottom">
+          <span class="price">от 2 200 ₽</span>
+          <a href="#booking">Записаться →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">03</span>
+        <h3>Брови</h3>
+        <p>Коррекция формы, окрашивание и оформление бровей.</p>
+        <div class="service-bottom">
+          <span class="price">от 1 000 ₽</span>
+          <a href="#booking">Записаться →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">04</span>
+        <h3>Ресницы</h3>
+        <p>Ламинирование и другие процедуры для выразительного взгляда.</p>
+        <div class="service-bottom">
+          <span class="price">от 2 000 ₽</span>
+          <a href="#booking">Записаться →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">05</span>
+        <h3>Уход за лицом</h3>
+        <p>Косметические уходовые процедуры по индивидуальному запросу.</p>
+        <div class="service-bottom">
+          <span class="price">от 2 500 ₽</span>
+          <a href="#booking">Записаться →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">06</span>
+        <h3>Макияж</h3>
+        <p>Дневной, вечерний и праздничный макияж.</p>
+        <div class="service-bottom">
+          <span class="price">от 3 000 ₽</span>
+          <a href="#booking">Записаться →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- О САЛОНЕ -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=900" alt="Пространство салона">
+    </div>
+
+    <div class="about-content">
+      <div class="eyebrow">Немного о нас</div>
+      <h2>Ваше время. Ваша красота.</h2>
+      <p>
+        Мы создали пространство, в котором можно отвлечься
+        от повседневных забот и посвятить время себе.
+      </p>
+      <p>
+        Наши специалисты внимательно относятся к пожеланиям
+        каждого клиента и помогают подобрать подходящие процедуры.
+      </p>
+
+      <div class="features">
+        <div class="feature">Индивидуальный подход</div>
+        <div class="feature">Опытные мастера</div>
+        <div class="feature">Комфортная атмосфера</div>
+        <div class="feature">Внимание к деталям</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ГАЛЕРЕЯ -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Наши работы</div>
+      <h2>Галерея красоты</h2>
+      <p>Результаты процедур и атмосфера нашего салона</p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <!-- Заменить фотографии на работы заказчика -->
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700" alt="Маникюр">
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=700" alt="Уход за лицом">
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700" alt="Beauty процедура">
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?w=700" alt="Красота ногтей">
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=700" alt="Макияж">
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1560869713-da86a9ec0744?w=700" alt="Уход за волосами">
+      </div>
+
+    </div>
+
+    <p class="gallery-note">
+      Фотографии демонстрационные. В готовом проекте здесь будут работы салона.
+    </p>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section>
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Мнение клиентов</div>
+      <h2>Отзывы</h2>
+    </div>
+
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>«Очень приятная атмосфера, всё аккуратно и красиво!»</p>
+        <span>Анна · Пример отзыва</span>
+      </div>
+
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>«Осталась довольна результатом. Обязательно вернусь!»</p>
+        <span>Мария · Пример отзыва</span>
+      </div>
+
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>«Внимательные мастера и отличный сервис.»</p>
+        <span>Екатерина · Пример отзыва</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЗАПИСЬ -->
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="eyebrow">Мы вас ждём</div>
+    <h2>Время записаться</h2>
+    <p>Выберите удобный способ связи и согласуйте время с мастером.</p>
+
+    <div class="booking-buttons">
+      <a class="btn" id="phoneBooking" href="tel:+79991234567">
+        Позвонить
+      </a>
+
+      <a class="btn btn-outline" id="whatsappBooking"
+         href="https://wa.me/79991234567" target="_blank" rel="noopener">
+        WhatsApp
+      </a>
+
+      <a class="btn btn-outline" id="telegramBooking"
+         href="https://t.me/your_username" target="_blank" rel="noopener">
+        Telegram
+      </a>
+
+      <a class="btn btn-outline" id="vkBooking"
+         href="https://vk.com/your_page" target="_blank" rel="noopener">
+        ВКонтакте
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ И КАРТА -->
+<section class="contacts" id="contacts">
+  <div class="container contacts-grid">
+
+    <div>
+      <div class="eyebrow">Как нас найти</div>
+      <h2>Контакты</h2>
+
+      <div class="contact-item">
+        <small>Адрес</small>
+        <strong id="salonAddress">г. Москва, ул. Тверская, 1</strong>
+      </div>
+
+      <div class="contact-item">
+        <small>Телефон</small>
+        <a href="tel:+79991234567">+7 (999) 123-45-67</a>
+      </div>
+
+      <div class="contact-item">
+        <small>Время работы</small>
+        <strong>Ежедневно: 10:00–21:00</strong>
+      </div>
+
+      <div class="socials">
+        <a href="https://vk.com/your_page" target="_blank" rel="noopener">ВКонтакте</a>
+        <a href="https://t.me/your_username" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://wa.me/79991234567" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+
+    <div>
+      <iframe
+        class="map"
+        id="salonMap"
+        src="https://yandex.ru/map-widget/v1/?text=Москва%2C%20ул.%20Тверская%2C%201&z=16"
+        allowfullscreen="true"
+        title="Расположение салона на Яндекс Картах">
+      </iframe>
+
+      <p style="font-size:12px; color:#827a72; margin-top:10px;">
+        <a href="https://yandex.ru/maps/?text=Москва%2C%20ул.%20Тверская%2C%201"
+           target="_blank" rel="noopener">
+          Открыть в Яндекс Картах →
+        </a>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 ÉLÉGANCE Beauty Studio. Все права защищены.
+  </div>
+</footer>
+
+<!-- УВЕЛИЧЕНИЕ ФОТО -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" aria-label="Закрыть">&times;</button>
+  <img src="" alt="Увеличенная фотография">
+</div>
+
+<script>
+// =====================================
+// НАСТРОЙКИ САЛОНА
+// При создании сайта для клиента меняй эти данные
+// =====================================
+
+const salon = {
+  name: "ÉLÉGANCE",
+  phone: "+79991234567",
+  whatsapp: "79991234567",
+  telegram: "your_username",
+  vk: "your_page",
+  address: "Москва, ул. Тверская, 1"
+};
+
+// Подстановка контактов
+document.querySelector("#phoneBooking").href =
+  "tel:" + salon.phone;
+
+document.querySelector("#whatsappBooking").href =
+  "https://wa.me/" + salon.whatsapp;
+
+document.querySelector("#telegramBooking").href =
+  "https://t.me/" + salon.telegram;
+
+document.querySelector("#vkBooking").href =
+  "https://vk.com/" + salon.vk;
+
+document.querySelector("#salonAddress").textContent =
+  salon.address;
+
+// Настройка Яндекс Карты по адресу салона
+const mapAddress = encodeURIComponent(salon.address);
+
+document.querySelector("#salonMap").src =
+  "https://yandex.ru/map-widget/v1/?text=" +
+  mapAddress + "&z=16";
+
+document.querySelector(".contacts a[href^='https://yandex.ru/maps']").href =
+  "https://yandex.ru/maps/?text=" + mapAddress;
+
+// Галерея: открытие фотографий
+const lightbox = document.querySelector("#lightbox");
+const lightboxImage = lightbox.querySelector("img");
+
+document.querySelectorAll(".gallery-item img").forEach(img => {
+  img.addEventListener("click", () => {
+    lightboxImage.src = img.src;
+    lightboxImage.alt = img.alt;
+    lightbox.classList.add("active");
+  });
+});
+
+lightbox.addEventListener("click", event => {
+  if (
+    event.target === lightbox ||
+    event.target.classList.contains("lightbox-close")
+  ) {
+    lightbox.classList.remove("active");
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    lightbox.classList.remove("active");
+  }
+});
+</script>
+
+</body>
+</html>
